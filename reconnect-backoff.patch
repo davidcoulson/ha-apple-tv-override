@@ -1,5 +1,5 @@
---- apple_tv/__init__.py
-+++ apple_tv/__init__.py
+--- apple_tv/__init__.py	2026-12-03 06:53:22.954465802 -0500
++++ apple_tv/__init__.py	2026-12-03 06:53:31.352911963 -0500
 @@ -2,6 +2,7 @@
  
  import asyncio
@@ -8,7 +8,7 @@
  from random import randrange
  from typing import Any, cast, override
  
-@@ -53,6 +54,24 @@
+@@ -46,6 +47,24 @@
  BACKOFF_TIME_LOWER_LIMIT = 15  # seconds
  BACKOFF_TIME_UPPER_LIMIT = 300  # Five minutes
  
@@ -33,14 +33,14 @@
  PLATFORMS = [Platform.BINARY_SENSOR, Platform.MEDIA_PLAYER, Platform.REMOTE]
  
  AUTH_EXCEPTIONS = (
-@@ -140,12 +159,15 @@
+@@ -131,12 +150,15 @@
      _connection_attempts = 0
      _connection_was_lost = False
      _task: asyncio.Task[None] | None = None
 +    _connected_at: float | None = None
 +    _short_lived_connections = 0
  
-     def __init__(self, hass: HomeAssistant, config_entry: ConfigEntry) -> None:
+     def __init__(self, hass: HomeAssistant, config_entry: AppleTvConfigEntry) -> None:
          """Initialize power manager."""
          self.config_entry = config_entry
          self.hass = hass
@@ -49,7 +49,7 @@
  
      async def init(self) -> None:
          """Initialize power management."""
-@@ -158,10 +180,25 @@
+@@ -149,10 +171,25 @@
  
          This is a callback function from pyatv.interface.DeviceListener.
          """
@@ -58,7 +58,7 @@
 +        short_lived = (
 +            self._connected_at is not None
 +            and time.monotonic() - self._connected_at < SHORT_LIVED_CONNECTION
-         )
++        )
 +        # One warning when the trouble starts is enough: repeats of a
 +        # short-lived connection being dropped go to debug.
 +        _LOGGER.log(
@@ -67,7 +67,7 @@
 +            else logging.WARNING,
 +            'Connection lost to Apple TV "%s"',
 +            self.config_entry.data[CONF_NAME],
-+        )
+         )
          self._connection_was_lost = True
 +        if short_lived:
 +            self._short_lived_connections += 1
@@ -77,7 +77,7 @@
          self._handle_disconnect()
  
      @override
-@@ -183,6 +220,9 @@
+@@ -175,6 +212,9 @@
      async def connect(self) -> None:
          """Connect to device."""
          self.is_on = True
@@ -87,7 +87,7 @@
          self._start_connect_loop()
  
      async def disconnect(self) -> None:
-@@ -249,6 +289,19 @@
+@@ -241,6 +281,19 @@
          """Connect loop background task function."""
          _LOGGER.debug("Starting connect loop")
  
@@ -107,7 +107,7 @@
          # Try to find device and connect as long as the user has said that
          # we are allowed to connect and we are not already connected.
          while self.is_on and self.atv is None:
-@@ -346,8 +399,12 @@
+@@ -338,8 +391,12 @@
          self._async_setup_device_registry()
  
          self._connection_attempts = 0

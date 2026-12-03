@@ -8,7 +8,7 @@
 - **Temporary:** remove it once Home Assistant or its Apple TV library handles this itself.
 
 A patched copy of Home Assistant's built-in `apple_tv` integration, from Home
-Assistant **2026.10.0b0**. Installed as a custom integration, it replaces the
+Assistant **2026.12.0**. Installed as a custom integration, it replaces the
 built-in one. It changes one thing.
 
 ## The problem
