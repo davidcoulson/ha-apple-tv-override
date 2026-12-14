@@ -17,7 +17,7 @@ from homeassistant.const import CONF_ADDRESS, CONF_NAME
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import issue_registry as ir
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     MockConfigEntry,
     async_test_home_assistant,
 )
@@ -42,13 +42,11 @@ async def async_setup_entry(hass, entry):
     _register_reload_code(hass)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     await _async_setup_entry_done(hass)
-    return True
 
 
 async def async_unload_entry(hass, entry):
-    if ok := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
-        _unload_entry_done(hass, entry)
-    return ok
+    await hass.config_entries.async_unload_platforms_or_raise(entry, PLATFORMS)
+    _unload_entry_done(hass, entry)
 """
 
 STUB_SENSOR = """
