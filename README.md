@@ -8,7 +8,7 @@
 - **Temporary:** remove it once Home Assistant or its Apple TV library handles this itself.
 
 A patched copy of Home Assistant's built-in `apple_tv` integration, from Home
-Assistant **2026.10.0b0**. Installed as a custom integration, it replaces the
+Assistant **2026.12.2**. Installed as a custom integration, it replaces the
 built-in one. It changes one thing.
 
 ## The problem
@@ -47,14 +47,15 @@ Everything is in `custom_components/apple_tv/__init__.py`;
 
 ## After a Home Assistant upgrade
 
-This copy does not follow Home Assistant. After an upgrade, copy the new
-`homeassistant/components/apple_tv` over `custom_components/apple_tv`, re-apply
-`reconnect-backoff.patch`, and put `"version"` back in `manifest.json`. Remove
+This copy does not follow Home Assistant. After an upgrade, merge the upstream
+changes into `custom_components/apple_tv` (for each file, a three-way merge of
+the last synced core release, the new one and this copy, e.g. `git merge-file`),
+then regenerate `reconnect-backoff.patch` against the new core `__init__.py`. Remove
 the override once Home Assistant or pyatv handles the sleep announcement.
 
 ## Tests
 
 ```bash
-pip install pytest pytest-asyncio homeassistant pyatv==0.18.0
-pytest tests
+pip install homeassistant==2026.12.2 pytest-homeassistant==2026.12.2 pyatv==0.18.0
+pytest
 ```
