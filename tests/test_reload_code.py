@@ -1161,3 +1161,37 @@ async def test_a_reload_with_no_entry_loaded_still_works(
     old = current()
     await reload_code(hass)  # nothing to set up, so nothing to check afterwards
     assert current() is not old
+
+
+async def test_reload_replaces_the_record_and_forgets_translations(
+    hass: HomeAssistant, init_integration: MockConfigEntry
+) -> None:
+    old = hass.data[loader.DATA_INTEGRATIONS][DOMAIN]
+    with patch(f"{PACKAGE}.async_invalidate_translations") as invalidate:
+        await reload_code(hass)
+    new = hass.data[loader.DATA_INTEGRATIONS][DOMAIN]
+    assert new is not old
+    invalidate.assert_called_once_with(hass, {DOMAIN})
+
+
+async def test_an_integration_home_assistant_does_not_accept_changes_nothing(
+    hass: HomeAssistant, init_integration: MockConfigEntry, copy: Path
+) -> None:
+    old = hass.data[loader.DATA_INTEGRATIONS][DOMAIN]
+    (copy / "manifest.json").write_text("{")
+    with pytest.raises(HomeAssistantError, match="does not accept the files"):
+        await reload_code(hass)
+    assert hass.data[loader.DATA_INTEGRATIONS][DOMAIN] is old
+    assert init_integration.state is ConfigEntryState.LOADED
+
+
+async def test_a_rollback_puts_the_old_record_back(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+    edit_code: Callable[[str, str], None],
+) -> None:
+    old = hass.data[loader.DATA_INTEGRATIONS][DOMAIN]
+    edit_code("const.py", "\nNAME = no_such_name\n")
+    with pytest.raises(HomeAssistantError, match="previous code is running again"):
+        await reload_code(hass)
+    assert hass.data[loader.DATA_INTEGRATIONS][DOMAIN] is old
