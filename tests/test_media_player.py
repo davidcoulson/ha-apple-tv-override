@@ -2,10 +2,11 @@
 
 import asyncio
 import logging
+import time
 from unittest.mock import AsyncMock, Mock
 
 import pytest
-from homeassistant.components.media_player import MediaType
+from homeassistant.components.media_player import MediaPlayerState, MediaType
 from homeassistant.exceptions import HomeAssistantError
 
 from custom_components.apple_tv import media_player
@@ -119,3 +120,21 @@ def test_redaction_hides_credential_query_values(key):
     assert "other" not in redacted
     assert redacted.count("REDACTED") == 2
     assert "track=2" in redacted
+
+
+async def test_lost_connection_is_unknown_during_back_off(manager, monkeypatch):
+    player = AppleTvMediaPlayer("Test", "test", manager)
+    scan = AsyncMock(return_value=None)
+    monkeypatch.setattr(manager, "_scan", scan)
+    manager._connected_at = time.monotonic()
+    manager.connection_lost(RuntimeError())
+    assert manager.is_connecting  # waiting out the back-off
+    scan.assert_not_awaited()
+    assert player.state is None
+
+    # Unknown even if no reconnect task is left, and off only once turned off.
+    await manager.disconnect()
+    manager.is_on = True
+    assert player.state is None
+    manager.is_on = False
+    assert player.state is MediaPlayerState.OFF

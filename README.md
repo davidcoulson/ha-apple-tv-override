@@ -8,7 +8,7 @@
 - **Temporary:** remove it once Home Assistant or its Apple TV library handles this itself.
 
 A patched copy of Home Assistant's built-in `apple_tv` integration, from Home
-Assistant **2026.10.0b0**. Installed as a custom integration, it replaces the
+Assistant **2026.12.3**. Installed as a custom integration, it replaces the
 built-in one. It changes one thing.
 
 ## The problem
@@ -55,6 +55,10 @@ the override once Home Assistant or pyatv handles the sleep announcement.
 ## Tests
 
 ```bash
-pip install pytest pytest-asyncio homeassistant pyatv==0.18.0
+pip install homeassistant==2026.12.3 pytest-homeassistant-custom-component pyatv==0.18.0
 pytest tests
 ```
+
+No `pytest-homeassistant-custom-component` release targets 2026.12 yet, so this
+needs version overrides and a stub for
+`homeassistant.components.logger._clear_logger_overwrites` until one does.

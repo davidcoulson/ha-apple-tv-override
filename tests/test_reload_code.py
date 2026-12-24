@@ -42,13 +42,11 @@ async def async_setup_entry(hass, entry):
     _register_reload_code(hass)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     await _async_setup_entry_done(hass)
-    return True
 
 
 async def async_unload_entry(hass, entry):
-    if ok := await hass.config_entries.async_unload_platforms(entry, PLATFORMS):
-        _unload_entry_done(hass, entry)
-    return ok
+    await hass.config_entries.async_unload_platforms_or_raise(entry, PLATFORMS)
+    _unload_entry_done(hass, entry)
 """
 
 STUB_SENSOR = """

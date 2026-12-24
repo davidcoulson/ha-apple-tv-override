@@ -1,107 +1,114 @@
 {
-    "config": {
-        "abort": {
-            "already_configured": "\u8bbe\u5907\u5df2\u914d\u7f6e",
-            "backoff": "\u8bbe\u5907\u76ee\u524d\u4e0d\u63a5\u53d7\u914d\u5bf9\u8bf7\u6c42\uff08\u60a8\u53ef\u80fd\u591a\u6b21\u8f93\u5165\u65e0\u6548\u7684 PIN \u7801\uff09\uff0c\u8bf7\u7a0d\u540e\u91cd\u8bd5\u3002",
-            "device_did_not_pair": "\u672a\u5c1d\u8bd5\u4ece\u8bbe\u5907\u5b8c\u6210\u914d\u5bf9\u8fc7\u7a0b\u3002",
-            "device_not_found": "\u81ea\u52a8\u53d1\u73b0\u671f\u95f4\u672a\u627e\u5230\u8bbe\u5907\uff0c\u8bf7\u518d\u6b21\u5c1d\u8bd5\u6dfb\u52a0\u5b83\u3002",
-            "inconsistent_device": "\u641c\u7d22\u671f\u95f4\u672a\u53d1\u73b0\u914d\u7f6e\u8bbe\u5907\u6240\u5fc5\u9700\u7684\u534f\u8bae\u3002\u8fd9\u901a\u5e38\u662f\u56e0\u4e3a mDNS \u534f\u8bae\uff08zeroconf\uff09\u5b58\u5728\u95ee\u9898\u3002\u8bf7\u7a0d\u540e\u518d\u91cd\u65b0\u5c1d\u8bd5\u6dfb\u52a0\u8bbe\u5907\u3002",
-            "invalid_auth": "\u8eab\u4efd\u9a8c\u8bc1\u65e0\u6548",
-            "ipv6_not_supported": "\u4e0d\u652f\u6301 IPv6\u3002",
-            "no_devices_found": "\u7f51\u7edc\u4e0a\u672a\u627e\u5230\u4efb\u4f55\u8bbe\u5907",
-            "setup_failed": "\u8bbe\u7f6e\u8bbe\u5907\u5931\u8d25\u3002",
-            "unknown": "\u610f\u5916\u9519\u8bef"
-        },
-        "error": {
-            "already_configured": "\u8bbe\u5907\u5df2\u914d\u7f6e",
-            "invalid_auth": "\u8eab\u4efd\u9a8c\u8bc1\u65e0\u6548",
-            "no_devices_found": "\u7f51\u7edc\u4e0a\u672a\u627e\u5230\u4efb\u4f55\u8bbe\u5907",
-            "unknown": "\u610f\u5916\u9519\u8bef"
-        },
-        "flow_title": "{name} ({type})",
-        "step": {
-            "confirm": {
-                "description": "\u60a8\u5373\u5c06\u6dfb\u52a0\u7c7b\u578b\u201c{type}\u201d\u7684\u201c{name}\u201d \u5230 Home Assistant\u3002\n\n**\u8981\u5b8c\u6210\u6b64\u8fc7\u7a0b\uff0c\u53ef\u80fd\u9700\u8981\u8f93\u5165\u591a\u4e2a PIN \u7801\u3002**\n\n\u8bf7\u6ce8\u610f\uff0c\u6b64\u96c6\u6210 *\u4e0d\u80fd* \u5173\u95ed Apple TV \u7684\u7535\u6e90\uff0c\u53ea\u4f1a\u5173\u95ed Home Assistant \u4e2d\u7684\u5a92\u4f53\u64ad\u653e\u5668\uff01",
-                "title": "\u786e\u8ba4\u6dfb\u52a0 Apple TV"
-            },
-            "pair_no_pin": {
-                "description": "\u201c{protocol}\u201d\u534f\u8bae\u9700\u8981\u914d\u5bf9\u3002\u8bf7\u5728\u60a8\u7684 Apple TV \u4e0a\u8f93\u5165 PIN {pin} \u4ee5\u7ee7\u7eed\u3002",
-                "title": "\u914d\u5bf9"
-            },
-            "pair_with_pin": {
-                "data": {
-                    "pin": "PIN \u7801"
-                },
-                "title": "\u914d\u5bf9"
-            },
-            "password": {
-                "description": "\u201c{protocol}\u201d\u534f\u8bae\u9700\u8981\u8f93\u5165\u5bc6\u7801\uff0c\u76ee\u524d\u6682\u4e0d\u652f\u6301\u3002\u8bf7\u7981\u7528\u5bc6\u7801\u540e\u518d\u7ee7\u7eed\u3002",
-                "title": "\u9700\u8981\u5bc6\u7801"
-            },
-            "protocol_disabled": {
-                "description": "`{protocol}` \u9700\u8981\u914d\u5bf9\uff0c\u4f46\u5728\u8bbe\u5907\u4e0a\u5df2\u7981\u7528\u3002\u8bf7\u68c0\u67e5\u8bbe\u5907\u4e0a\u6f5c\u5728\u7684\u8bbf\u95ee\u9650\u5236\uff08\u4f8b\u5982\u5141\u8bb8\u672c\u5730\u7f51\u7edc\u4e0a\u7684\u6240\u6709\u8bbe\u5907\u8fde\u63a5\uff09\u3002 \n\n\u60a8\u53ef\u4ee5\u5728\u4e0d\u914d\u5bf9\u6b64\u534f\u8bae\u7684\u60c5\u51b5\u4e0b\u7ee7\u7eed\uff0c\u4f46\u67d0\u4e9b\u529f\u80fd\u5c06\u53d7\u5230\u9650\u5236\u3002",
-                "title": "\u65e0\u6cd5\u914d\u5bf9"
-            },
-            "restore_device": {
-                "description": "\u91cd\u65b0\u914d\u7f6e\u6b64\u8bbe\u5907\u4ee5\u6062\u590d\u5176\u529f\u80fd\u3002",
-                "title": "\u8bbe\u5907\u91cd\u65b0\u914d\u7f6e"
-            },
-            "service_problem": {
-                "description": "\u914d\u5bf9\u201c{protocol}\u201d\u534f\u8bae\u65f6\u51fa\u73b0\u95ee\u9898\uff0c\u8be5\u534f\u8bae\u5c06\u88ab\u5ffd\u7565\u3002",
-                "title": "\u6dfb\u52a0\u670d\u52a1\u5931\u8d25"
-            },
-            "user": {
-                "data": {
-                    "device_input": "\u8bbe\u5907"
-                },
-                "description": "\u8981\u5f00\u59cb\uff0c\u8bf7\u8f93\u5165\u8981\u6dfb\u52a0\u7684 Apple TV \u7684\u8bbe\u5907\u540d\u79f0\u6216 IP \u5730\u5740\u3002\u5728\u7f51\u7edc\u4e0a\u81ea\u52a8\u53d1\u73b0\u7684\u8bbe\u5907\u4f1a\u663e\u793a\u5728\u4e0b\u65b9\u3002 \n\n\u5982\u679c\u6ca1\u6709\u53d1\u73b0\u8bbe\u5907\u6216\u9047\u5230\u4efb\u4f55\u95ee\u9898\uff0c\u8bf7\u5c1d\u8bd5\u6307\u5b9a\u8bbe\u5907 IP \u5730\u5740\u3002",
-                "title": "\u8bbe\u7f6e\u65b0\u7684 Apple TV"
-            }
-        }
+  "config": {
+    "abort": {
+      "already_configured": "设备已配置",
+      "backoff": "设备目前不接受配对请求（您可能多次输入无效的 PIN 码），请稍后重试。",
+      "device_did_not_pair": "未尝试从设备完成配对过程。",
+      "device_not_found": "自动发现期间未找到设备，请再次尝试添加它。",
+      "inconsistent_device": "搜索期间未发现配置设备所必需的协议。这通常是因为 mDNS 协议（zeroconf）存在问题。请稍后再重新尝试添加设备。",
+      "invalid_auth": "身份验证无效",
+      "ipv6_not_supported": "不支持 IPv6。",
+      "no_devices_found": "网络上未找到任何设备",
+      "setup_failed": "设置设备失败。",
+      "unknown": "意外错误"
     },
-    "entity": {
-        "binary_sensor": {
-            "keyboard_focused": {
-                "name": "\u952e\u76d8\u7126\u70b9"
-            }
-        }
+    "error": {
+      "already_configured": "设备已配置",
+      "invalid_auth": "身份验证无效",
+      "no_devices_found": "网络上未找到任何设备",
+      "unknown": "意外错误"
     },
-    "exceptions": {
-        "keyboard_error": {
-            "message": "\u5411 Apple TV \u53d1\u9001\u6587\u672c\u65f6\u53d1\u751f\u9519\u8bef"
-        },
-        "keyboard_not_available": {
-            "message": "\u8be5\u8bbe\u5907\u4e0d\u652f\u6301\u952e\u76d8\u8f93\u5165"
-        },
-        "keyboard_not_focused": {
-            "message": "Apple TV \u76ee\u524d\u6ca1\u6709\u6587\u672c\u8f93\u5165\u6846"
-        },
-        "not_connected": {
-            "message": "Apple TV \u672a\u8fde\u63a5"
+    "flow_title": "{name} ({type})",
+    "step": {
+      "confirm": {
+        "description": "您即将添加类型“{type}”的“{name}” 到 Home Assistant。\n\n**要完成此过程，可能需要输入多个 PIN 码。**\n\n请注意，此集成 *不能* 关闭 Apple TV 的电源，只会关闭 Home Assistant 中的媒体播放器！",
+        "title": "确认添加 Apple TV"
+      },
+      "pair_no_pin": {
+        "description": "“{protocol}”协议需要配对。请在您的 Apple TV 上输入 PIN {pin} 以继续。",
+        "title": "配对"
+      },
+      "pair_with_pin": {
+        "data": {
+          "pin": "PIN 码"
         }
-    },
-    "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "start_off": "\u542f\u52a8 Home Assistant \u65f6\u4e0d\u6253\u5f00\u8bbe\u5907"
-                },
-                "description": "\u914d\u7f6e\u8bbe\u5907\u901a\u7528\u8bbe\u7f6e"
-            }
-        }
-    },
-    "services": {
-        "append_keyboard_text": {
-            "description": "\u5c06\u6587\u672c\u9644\u52a0\u5230 Apple TV \u4e0a\u5f53\u524d\u805a\u7126\u7684\u6587\u672c\u8f93\u5165\u6846\u4e2d\u3002",
-            "fields": {
-                "text": {
-                    "description": "\u8981\u9644\u52a0\u7684\u6587\u672c\u3002"
-                }
-            },
-            "name": "\u6dfb\u52a0\u952e\u76d8\u6587\u672c"
+      },
+      "password": {
+        "description": "“{protocol}”协议需要输入密码，目前暂不支持。请禁用密码后再继续。",
+        "title": "需要密码"
+      },
+      "protocol_disabled": {
+        "description": "`{protocol}` 需要配对，但在设备上已禁用。请检查设备上潜在的访问限制（例如允许本地网络上的所有设备连接）。 \n\n您可以在不配对此协议的情况下继续，但某些功能将受到限制。",
+        "title": "无法配对"
+      },
+      "restore_device": {
+        "description": "重新配置此设备以恢复其功能。",
+        "title": "设备重新配置"
+      },
+      "service_problem": {
+        "description": "配对“{protocol}”协议时出现问题，该协议将被忽略。",
+        "title": "添加服务失败"
+      },
+      "user": {
+        "data": {
+          "device_input": "设备"
         },
-        "clear_keyboard_text": {
-            "description": "\u6e05\u9664 Apple TV \u4e0a\u5f53\u524d\u805a\u7126\u6587\u672c\u8f93\u5165\u6846\u4e2d\u7684\u6587\u672c\u3002"
-        }
+        "description": "要开始，请输入要添加的 Apple TV 的设备名称或 IP 地址。在网络上自动发现的设备会显示在下方。 \n\n如果没有发现设备或遇到任何问题，请尝试指定设备 IP 地址。",
+        "title": "设置新的 Apple TV"
+      }
     }
+  },
+  "entity": {
+    "binary_sensor": {
+      "keyboard_focused": {
+        "name": "键盘焦点"
+      }
+    }
+  },
+  "exceptions": {
+    "keyboard_error": {
+      "message": "向 Apple TV 发送文本时发生错误"
+    },
+    "keyboard_not_available": {
+      "message": "该设备不支持键盘输入"
+    },
+    "keyboard_not_focused": {
+      "message": "Apple TV 目前没有文本输入框"
+    },
+    "not_connected": {
+      "message": "Apple TV 未连接"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "start_off": "启动 Home Assistant 时不打开设备"
+        },
+        "description": "配置设备通用设置"
+      }
+    }
+  },
+  "services": {
+    "append_keyboard_text": {
+      "description": "将文本附加到 Apple TV 上当前聚焦的文本输入框中。",
+      "fields": {
+        "config_entry_id": {
+          "description": "要发送文本的 Apple TV。"
+        },
+        "text": {
+          "description": "要附加的文本。"
+        }
+      },
+      "name": "添加键盘文本"
+    },
+    "clear_keyboard_text": {
+      "description": "清除 Apple TV 上当前聚焦文本输入框中的文本。",
+      "fields": {
+        "config_entry_id": {
+          "description": "要发送文本的 Apple TV。"
+        }
+      }
+    }
+  }
 }

@@ -1,68 +1,88 @@
 {
-    "config": {
-        "abort": {
-            "already_configured": "O dispositivo j\u00e1 est\u00e1 configurado",
-            "backoff": "O dispositivo n\u00e3o aceita solicita\u00e7\u00f5es de emparelhamento neste momento (voc\u00ea pode ter digitado um c\u00f3digo PIN inv\u00e1lido muitas vezes), tente novamente mais tarde.",
-            "device_did_not_pair": "Nenhuma tentativa de concluir o processo de emparelhamento foi feita a partir do dispositivo.",
-            "device_not_found": "O dispositivo n\u00e3o foi encontrado durante a descoberta. Tente adicion\u00e1-lo novamente.",
-            "inconsistent_device": "Os protocolos esperados n\u00e3o foram encontrados durante a descoberta. Isso normalmente indica um problema com o DNS multicast (Zeroconf). Tente adicionar o dispositivo novamente.",
-            "invalid_auth": "Autentica\u00e7\u00e3o inv\u00e1lida",
-            "ipv6_not_supported": "IPv6 n\u00e3o \u00e9 compat\u00edvel.",
-            "no_devices_found": "Nenhum dispositivo encontrado na rede",
-            "setup_failed": "Falha ao configurar o dispositivo.",
-            "unknown": "Erro inesperado"
-        },
-        "error": {
-            "already_configured": "O dispositivo j\u00e1 est\u00e1 configurado",
-            "invalid_auth": "Autentica\u00e7\u00e3o inv\u00e1lida",
-            "no_devices_found": "Nenhum dispositivo encontrado na rede",
-            "unknown": "Erro inesperado"
-        },
-        "flow_title": "{name} ({type})",
-        "step": {
-            "confirm": {
-                "description": "Voc\u00ea est\u00e1 prestes a adicionar `{name}` do tipo `{type}` ao Home Assistant.\n\n**Para completar o processo, voc\u00ea pode ter que inserir v\u00e1rios c\u00f3digos PIN.**\n\nObserve que voc\u00ea *n\u00e3o* poder\u00e1 desligar sua Apple TV com esta integra\u00e7\u00e3o. Somente o reprodutor de m\u00eddia no Home Assistant ser\u00e1 desligado!",
-                "title": "Confirme a adi\u00e7\u00e3o da Apple TV"
-            },
-            "pair_no_pin": {
-                "description": "O emparelhamento \u00e9 necess\u00e1rio para o servi\u00e7o `{protocol}`. Digite o PIN {pin} no dispositivo para continuar.",
-                "title": "Emparelhamento"
-            },
-            "pair_with_pin": {
-                "title": "Emparelhamento"
-            },
-            "password": {
-                "description": "Uma senha \u00e9 exigida por `{protocol}`. Isso ainda n\u00e3o \u00e9 compat\u00edvel, desabilite a senha para continuar.",
-                "title": "Senha necess\u00e1ria"
-            },
-            "protocol_disabled": {
-                "description": "O emparelhamento \u00e9 necess\u00e1rio para `{protocol}` mas est\u00e1 desabilitado no dispositivo. Revise as poss\u00edveis restri\u00e7\u00f5es de acesso (por exemplo, permitir que todos os dispositivos da rede local se conectem) no dispositivo.\n\nVoc\u00ea pode continuar sem emparelhar este protocolo, mas algumas funcionalidades ser\u00e3o limitadas.",
-                "title": "N\u00e3o \u00e9 poss\u00edvel emparelhar"
-            },
-            "restore_device": {
-                "description": "Reconfigure este dispositivo para restaurar sua funcionalidade."
-            },
-            "service_problem": {
-                "description": "Ocorreu um problema ao emparelhar o protocolo `{protocol}`. Ser\u00e1 ignorado.",
-                "title": "Falha ao adicionar servi\u00e7o"
-            },
-            "user": {
-                "data": {
-                    "device_input": "Dispositivo"
-                },
-                "description": "Comece digitando o nome do dispositivo (por exemplo, Cozinha ou Quarto) ou o endere\u00e7o IP da Apple TV que voc\u00ea deseja adicionar.\n\nSe voc\u00ea n\u00e3o conseguir ver seu dispositivo ou tiver problemas, tente especificar o endere\u00e7o IP do dispositivo.",
-                "title": "Configurar uma nova Apple TV"
-            }
-        }
+  "config": {
+    "abort": {
+      "already_configured": "O dispositivo já está configurado",
+      "backoff": "O dispositivo não aceita solicitações de emparelhamento neste momento (você pode ter digitado um código PIN inválido muitas vezes), tente novamente mais tarde.",
+      "device_did_not_pair": "Nenhuma tentativa de concluir o processo de emparelhamento foi feita a partir do dispositivo.",
+      "device_not_found": "O dispositivo não foi encontrado durante a descoberta. Tente adicioná-lo novamente.",
+      "inconsistent_device": "Os protocolos esperados não foram encontrados durante a descoberta. Isso normalmente indica um problema com o DNS multicast (Zeroconf). Tente adicionar o dispositivo novamente.",
+      "invalid_auth": "Autenticação inválida",
+      "ipv6_not_supported": "IPv6 não é compatível.",
+      "no_devices_found": "Nenhum dispositivo encontrado na rede",
+      "setup_failed": "Falha ao configurar o dispositivo.",
+      "unknown": "Erro inesperado"
     },
-    "options": {
-        "step": {
-            "init": {
-                "data": {
-                    "start_off": "N\u00e3o ligar o dispositivo ao iniciar o Home Assistant"
-                },
-                "description": "Definir as configura\u00e7\u00f5es gerais do dispositivo"
-            }
-        }
+    "error": {
+      "already_configured": "O dispositivo já está configurado",
+      "invalid_auth": "Autenticação inválida",
+      "invalid_pin": "PIN inválido",
+      "no_devices_found": "Nenhum dispositivo encontrado na rede",
+      "unknown": "Erro inesperado"
+    },
+    "flow_title": "{name} ({type})",
+    "step": {
+      "confirm": {
+        "description": "Você está prestes a adicionar `{name}` do tipo `{type}` ao Home Assistant.\n\n**Para concluir o processo, você pode ter que inserir vários códigos PIN.**\n\nObserve que você *não* poderá desligar sua Apple TV com esta integração. Somente o reprodutor de mídia no Home Assistant será desligado!",
+        "title": "Confirme a adição da Apple TV"
+      },
+      "pair_no_pin": {
+        "description": "O emparelhamento é necessário para o serviço `{protocol}`. Digite o PIN {pin} no dispositivo para continuar.",
+        "title": "Emparelhamento"
+      },
+      "pair_with_pin": {
+        "description": "O emparelhamento é necessário para o protocolo `{protocol}`. Digite o código PIN exibido na tela, incluindo os zeros à esquerda."
+      },
+      "password": {
+        "description": "Uma senha é exigida por `{protocol}`. Isso ainda não é compatível, desabilite a senha para continuar.",
+        "title": "Senha necessária"
+      },
+      "protocol_disabled": {
+        "description": "O emparelhamento é necessário para `{protocol}`, mas está desabilitado no dispositivo. Revise as possíveis restrições de acesso (por exemplo, permitir que todos os dispositivos da rede local se conectem) no dispositivo.\n\nVocê pode continuar sem emparelhar este protocolo, mas algumas funcionalidades serão limitadas.",
+        "title": "Não é possível emparelhar"
+      },
+      "restore_device": {
+        "description": "Reconfigure este dispositivo para restaurar sua funcionalidade."
+      },
+      "service_problem": {
+        "description": "Ocorreu um problema ao emparelhar o protocolo `{protocol}`. Será ignorado.",
+        "title": "Falha ao adicionar serviço"
+      },
+      "user": {
+        "data": {
+          "device_input": "Dispositivo"
+        },
+        "description": "Comece digitando o nome do dispositivo (por exemplo, Cozinha ou Quarto) ou o endereço IP da Apple TV que você deseja adicionar.\n\nSe você não conseguir ver seu dispositivo ou tiver problemas, tente especificar o endereço IP do dispositivo.",
+        "title": "Configurar uma nova Apple TV"
+      }
     }
+  },
+  "exceptions": {
+    "command_failed": {
+      "message": "Falha ao enviar o comando para a Apple TV"
+    },
+    "keyboard_not_available": {
+      "message": "A entrada de teclado não é compatível com este dispositivo"
+    },
+    "keyboard_not_focused": {
+      "message": "Nenhum campo de entrada de texto está focado no momento no Apple TV"
+    },
+    "streaming_not_supported": {
+      "message": "A transmissão da mídia solicitada não é compatível"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "start_off": "Não ligar o dispositivo ao iniciar o Home Assistant"
+        },
+        "description": "Ajustar as configurações gerais do dispositivo"
+      }
+    }
+  },
+  "services": {
+    "append_keyboard_text": {
+      "description": "Anexa texto ao campo de entrada de texto focado no momento em um Apple TV."
+    }
+  }
 }
